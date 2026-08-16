@@ -1,0 +1,70 @@
+/* ===== إصلاح الشعار في شاشة البداية فقط ===== */
+.brand-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    flex-wrap: nowrap; /* منع الالتفاف لمنع القطع */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeBrand 1.4s ease forwards 2.6s;
+    width: 100%;
+    max-width: 100%;
+    overflow: visible; /* ضمان عدم قطع أي جزء */
+    padding: 0 0.5rem;
+}
+
+.v-icon,
+.youtube-badge,
+.brand-divider {
+    flex-shrink: 0; /* منع انكماش الأيقونات */
+}
+
+.vireon-text {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: #0b0b0b;
+    white-space: nowrap;
+    flex-shrink: 1; /* السماح للنص بالانكماش إذا لزم الأمر */
+    min-width: 0;
+    overflow: visible;
+}
+
+/* ===== تعديلات للشاشات الصغيرة (بدون كسر الـ Responsive) ===== */
+@media (max-width: 600px) {
+    .brand-wrapper {
+        gap: 0.6rem;
+    }
+    .vireon-text {
+        font-size: 1.2rem;
+    }
+    .v-icon {
+        width: 2rem;
+        height: 2rem;
+    }
+    .youtube-badge {
+        width: 2rem;
+        height: 2rem;
+    }
+    .brand-divider {
+        height: 1.8rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .vireon-text {
+        font-size: 1rem;
+    }
+    .v-icon {
+        width: 1.6rem;
+        height: 1.6rem;
+    }
+    .youtube-badge {
+        width: 1.6rem;
+        height: 1.6rem;
+    }
+    .brand-divider {
+        height: 1.4rem;
+    }
+}
